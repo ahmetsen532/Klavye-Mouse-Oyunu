@@ -28,6 +28,12 @@ Tur sonunda doğru kelime, hatalı deneme, kaçırılan kelime ve saniye başın
 
 Hedef avında isabetler, boşa tıklamalar, kaçırılan hedefler ve tepki süresi; akıcı takipte hedefin üzerinde kalma süresi ve oranı gösterilir. Antrenman, mevcut mouse hassasiyetinle çalışır; sisteminin DPI veya hassasiyet ayarlarını değiştirmez.
 
+## Kelime Savaşı (çok oyunculu)
+
+`battle.html` sayfasında arkadaşlarınla 60 saniyelik bir yazma yarışı yapabilirsin. Biri oda kurar, 5 karakterli kodu (veya davet bağlantısını) paylaşır; en fazla 8 kişi katılır. Herkes aynı rastgele kelimeleri görür, kelimeyi yazıp boşluk tuşuna basarak gönderir. Altta oyuncuların ilerleyişi canlı sıralanır; süre bitince doğru kelime, hata, isabet oranı ve kelime/saniye özeti gösterilir.
+
+Ayrı bir sunucu gerekmez: oyuncular tarayıcılar arasında WebRTC ile bağlanır, eşleştirme için herkese açık PeerJS hizmeti kullanılır. Oda sahibi sayfayı kapatırsa oda kapanır. Bazı kurumsal veya mobil ağlar doğrudan bağlantıyı engelleyebilir.
+
 ## Kontroller
 
 - **Klavye:** Robotun üzerindeki kelimeyi yaz; hataları Backspace ile düzelt.
@@ -61,6 +67,7 @@ Bu GitHub Pages sürümünde Node.js kurulumu, paket yükleme veya derleme adım
 | `mouse.html` | Mouse antrenmanının arayüzü |
 | `mouse-engine.js` | Mouse egzersizlerinin mantığı ve ölçümleri |
 | `mouse.js` | Mouse arayüzü ve kullanıcı etkileşimleri |
+| `battle.html`, `battle.js`, `battle.css` | Çok oyunculu Kelime Savaşı |
 | `style.css`, `mouse.css` | Ortak tasarım ve mouse bölümünün stilleri |
 | `motion.js`, `motion.css` | Arayüz animasyonları ve sayfa geçişleri |
 

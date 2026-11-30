@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Son Hat — Kelime Savaşı</title><link rel="stylesheet" href="./style.css?v=a4e058b05f1b"><link rel="stylesheet" href="./battle.css?v=battle1"><link rel="stylesheet" href="./motion.css?v=ebfa136fabe1"><script src="./language.js?v=battle1"></script><script defer src="./privacy.js?v=battle1"></script><script defer src="./scores.js?v=c2dc5706ea02"></script><script defer src="./motion.js?v=b16ca6cecdfe"></script><script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><script defer src="./battle.js?v=battle1"></script></head>
+<body class="battlePage">
+<header><a class="brand" href="./index.html">SON HAT<span>KELİME SAVAŞI</span></a><nav class="trainingNav" aria-label="Antrenman bölümü"><a href="./index.html">KLAVYE</a><a href="./mouse.html">MOUSE</a><a href="./battle.html" aria-current="page">SAVAŞ</a></nav><div class="headerActions"><button id="scoresOpen" type="button">Skorlarım</button><select id="language" aria-label="Language / Dil"><option value="tr">Türkçe</option><option value="en">English</option></select><button id="motionToggle" type="button" aria-pressed="false">ANİMASYON: KAPALI</button></div></header>
+
+<main class="battleMain">
+
+<!-- 1. Giriş: oda kur veya katıl -->
+<section id="home" class="panel">
+ <div class="eyebrow" data-en="PLAY WITH FRIENDS">ARKADAŞLARINLA OYNA</div>
+ <h1 data-en="Same words. 60 seconds. One winner.">Aynı kelimeler. 60 saniye. Tek kazanan.</h1>
+ <p class="lead" data-en="Create a room and send the code to your friends. Everyone gets the same words; whoever types the most correct words wins.">Bir oda kur, kodu arkadaşlarına gönder. Herkes aynı kelimeleri görür; en çok doğru kelimeyi yazan kazanır.</p>
+ <label class="field" for="nameInput"><span data-en="YOUR NAME">ADIN</span><input id="nameInput" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Takma adın" data-en-placeholder="Your nickname"></label>
+ <div class="homeActions">
+  <button id="createRoom" class="primary" type="button"><span data-en="CREATE ROOM">ODA KUR</span> <span aria-hidden="true">↗</span></button>
+  <div class="joinBox"><input id="codeInput" maxlength="5" autocomplete="off" spellcheck="false" placeholder="ODA KODU" data-en-placeholder="ROOM CODE" aria-label="Oda kodu"><button id="joinRoom" type="button" data-en="JOIN">KATIL</button></div>
+ </div>
+ <p id="homeError" class="notice error hidden" role="alert"></p>
+</section>
+
+<!-- 2. Oda: oyuncular bekleme salonu -->
+<section id="room" class="panel hidden">
+ <div class="eyebrow" data-en="ROOM CODE">ODA KODU</div>
+ <div id="roomCode" class="roomCode">-----</div>
+ <div class="roomButtons"><button id="copyLink" type="button" data-en="COPY INVITE LINK">DAVET BAĞLANTISINI KOPYALA</button><button id="leaveRoom" type="button" data-en="LEAVE ROOM">ODADAN ÇIK</button></div>
+ <h2 class="subhead"><span data-en="Players">Oyuncular</span> <small id="playerCount">1 / 8</small></h2>
+ <ul id="playerList" class="playerList"></ul>
+ <p id="roomHint" class="notice"></p>
+ <button id="startBattle" class="primary hidden" type="button"><span data-en="START BATTLE">SAVAŞI BAŞLAT</span> <span aria-hidden="true">↗</span></button>
+ <p id="roomError" class="notice error hidden" role="alert"></p>
+</section>
+
+<!-- 3. Oyun -->
+<section id="arena" class="hidden" aria-live="off">
+ <div class="battleBar">
+  <div><small data-en="TIME LEFT">KALAN SÜRE</small><strong id="battleTime">60<span>sn</span></strong></div>
+  <div><small data-en="CORRECT WORDS">DOĞRU KELİME</small><strong id="battleScore">0</strong></div>
+  <div><small data-en="INCORRECT">HATALI</small><strong id="battleErrors">0</strong></div>
+ </div>
+ <div class="wordWrap"><div id="wordBox" class="wordBox" aria-label="Kelimeler"></div><div id="countdown" class="countdown hidden" aria-live="assertive"></div></div>
+ <input id="battleInput" class="battleInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled placeholder="Yazmaya başla… (boşluk ile gönder)" data-en-placeholder="Start typing… (space to submit)" aria-label="Kelimeyi yaz">
+ <ol id="lanes" class="lanes" aria-label="Yarış durumu"></ol>
+</section>
+
+<!-- 4. Özet -->
+<section id="summary" class="panel hidden" aria-live="polite">
+ <div class="eyebrow" data-en="BATTLE OVER">SAVAŞ BİTTİ</div>
+ <h1 id="winnerTitle"></h1>
+ <p id="winnerText" class="lead"></p>
+ <div class="tableWrap"><table class="resultTable"><thead><tr><th>#</th><th data-en="PLAYER">OYUNCU</th><th data-en="WORDS">KELİME</th><th data-en="ERRORS">HATA</th><th data-en="ACCURACY">İSABET</th><th data-en="WORDS / SEC">KELİME / SN</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+ <div class="roomButtons"><button id="backToRoom" class="primary" type="button"><span data-en="BACK TO ROOM">ODAYA DÖN</span> <span aria-hidden="true">↗</span></button><button id="leaveSummary" type="button" data-en="LEAVE ROOM">ODADAN ÇIK</button></div>
+ <p id="summaryHint" class="notice"></p>
+</section>
+
+</main>
+<footer class="battleFooter"><span>HIZINI DEĞİL, HAYATTA KALMANI TEST ET.</span><span>PROTOTİP / V.01</span></footer>
+</body></html>
