@@ -1,0 +1,67 @@
+.songPage .songMain{max-width:900px}
+.songPage footer{display:none}
+
+/* Klip: ekran yüksekliğine göre boyutlanır, yazma alanıyla aynı ekrana sığar */
+#stage{margin-bottom:12px}
+.videoBox{position:relative;width:min(100%,57vh);margin:0 auto;aspect-ratio:16/9;background:#000;border:1px solid #ffffff20;border-radius:10px;overflow:hidden;box-shadow:0 16px 50px #0006}
+.videoBox iframe,.videoBox #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.songPage.songPlaying .songMain{padding-top:14px;padding-bottom:12px}
+
+/* Şarkı listesi */
+.songList{list-style:none;margin:26px 0 0;padding:0;text-align:left}
+.songList li{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;margin:9px 0;background:#0a161b;border:1px solid #ffffff14;border-radius:8px}
+.songList .info{flex:1 1 220px;min-width:0}
+.songList .name{font-size:16px;color:#eff6ee;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songList .meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
+.songList .actions{display:flex;flex-wrap:wrap;gap:6px}
+.songList button{font-size:9px;padding:9px 11px}
+.songList button.play{background:var(--lime);color:#172215;border:none}
+.fileButton{display:inline-flex;align-items:center;position:relative;cursor:pointer;font-size:10px;font-weight:bold;letter-spacing:1.5px;border:1px solid #ffffff25;color:#d9e1de;background:#101c20;padding:0 16px;height:50px;border-radius:5px;margin-top:18px}
+.fileButton:hover{filter:brightness(1.15)}
+.fileButton input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fileButton:focus-within{outline:2px solid var(--lime);outline-offset:4px}
+.songPage .roomButtons .primary{margin-top:18px}
+.notice.small{font-size:11px;max-width:560px;margin:14px auto}
+
+/* Formlar */
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin:18px 0}
+.formGrid .field{max-width:none;margin:0}
+.formGrid .wide{grid-column:1/-1}
+.songPage select,.songPage textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;background:#0a161b;color:#f1ffe7;border:1px solid #81996c66;border-radius:6px;font:15px Arial,Helvetica,sans-serif}
+.songPage textarea{resize:vertical;line-height:1.5}
+.songPage select:focus,.songPage textarea:focus{outline:none;border-color:var(--lime)}
+.songPage .headerActions select{display:inline-flex;width:auto;margin:0}
+.check{display:flex;align-items:center;gap:10px;font-size:13px;color:#a1b3ae}
+.check input{width:18px;height:18px;flex:none;accent-color:var(--lime)}
+.check.mini{font-size:11px;gap:7px;white-space:nowrap}.check.mini input{width:15px;height:15px}
+
+/* Yazma ekranı */
+.playBar{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lineTimer{flex:1;height:6px;background:#0a161b;border-radius:3px;overflow:hidden}
+.lineTimer span{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.lyricsBox{position:relative;height:clamp(150px,29vh,300px);overflow:hidden;margin-top:10px;padding:6px 18px;background:#101c20e8;border:1px solid #81996c66;border-radius:8px;user-select:none;-webkit-user-select:none}
+.lyricsBox .ln{padding:5px 0;font-size:16px;line-height:1.4;color:#52645f;text-align:center}
+.lyricsBox .ln.ok{color:#6f9a45}
+.lyricsBox .ln.skip{color:#8a6666;text-decoration:line-through #8a666688}
+.lyricsBox .ln.cur{padding:10px 0;font-size:clamp(20px,2.8vw,30px);color:#6f817c;white-space:pre-wrap}
+.lyricsBox .ok{color:#a6d95a}
+.lyricsBox .ln.ok{color:#6f9a45}
+.lyricsBox .bad{color:#ff7b7b;background:#ff414133;border-radius:3px}
+.lyricsBox .cur{color:#f1ffe7;box-shadow:inset 0 -3px 0 var(--lime)}
+.doneBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:10px;font-size:14px;color:var(--lime)}
+.doneBar .primary{margin:0;min-width:0;padding:12px 18px}
+#play .battleInput{height:52px;margin-top:10px;font-size:20px}
+#play .notice.small{margin:8px auto 0}
+
+/* Özet */
+.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:28px auto;max-width:640px}
+.statGrid strong{display:block;color:var(--lime);font-size:30px;font-weight:500}
+.statGrid small{display:block;color:var(--muted);font-size:9px;margin-top:9px;letter-spacing:.7px}
+
+@media(max-height:720px){.videoBox{width:min(100%,50vh)}#pHint{display:none}.lyricsBox{height:clamp(120px,27vh,300px)}}
+@media(max-width:700px){
+ .formGrid{grid-template-columns:1fr}
+ .statGrid{grid-template-columns:repeat(2,1fr)}
+ .videoBox{width:100%}
+ .playBar{flex-wrap:wrap;gap:8px}.lineTimer{flex-basis:100%;order:3}
+}

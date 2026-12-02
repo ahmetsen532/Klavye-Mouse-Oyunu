@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Son Hat — Şarkı Modu</title><link rel="stylesheet" href="./style.css?v=a4e058b05f1b"><link rel="stylesheet" href="./battle.css?v=song3"><link rel="stylesheet" href="./song.css?v=song3"><link rel="stylesheet" href="./motion.css?v=ebfa136fabe1"><script src="./language.js?v=song3"></script><script defer src="./privacy.js?v=song3"></script><script defer src="./scores.js?v=c2dc5706ea02"></script><script defer src="./motion.js?v=b16ca6cecdfe"></script><script defer src="./song-engine.js?v=song3"></script><script defer src="./song.js?v=song3"></script></head>
+<body class="battlePage songPage">
+<header><a class="brand" href="./index.html">SON HAT<span>ŞARKI MODU</span></a><nav class="trainingNav" aria-label="Antrenman bölümü"><a href="./index.html">KLAVYE</a><a href="./mouse.html">MOUSE</a><a href="./battle.html">SAVAŞ</a><a href="./song.html" aria-current="page">ŞARKI</a></nav><div class="headerActions"><button id="scoresOpen" type="button">Skorlarım</button><select id="language" aria-label="Language / Dil"><option value="tr">Türkçe</option><option value="en">English</option></select><button id="motionToggle" type="button" aria-pressed="false">ANİMASYON: KAPALI</button></div></header>
+
+<main class="battleMain songMain">
+
+<!-- Klip: sadece oyun ekranında görünür -->
+<section id="stage" class="hidden">
+ <div class="videoBox"><div id="yt"></div></div>
+ <p id="stageError" class="notice error hidden" role="alert"></p>
+</section>
+
+<!-- 1. Şarkılarım -->
+<section id="lib" class="panel">
+ <div class="eyebrow" data-en="JUST FOR FUN">SADECE KEYİF İÇİN</div>
+ <h1 data-en="Type along to your songs.">Şarkılara yazarak eşlik et.</h1>
+ <p class="lead" data-en="Add a YouTube song and paste its lyrics. The clip plays while you type the lyrics at your own pace. No timer, no score, no rush.">Bir YouTube şarkısı ekle, sözlerini yapıştır. Klip çalarken sözleri kendi hızında yazarsın. Süre yok, puan yok, acele yok.</p>
+ <div class="roomButtons"><button id="addSong" class="primary" type="button"><span data-en="ADD SONG">ŞARKI EKLE</span> <span aria-hidden="true">↗</span></button><label class="fileButton" for="importFile"><span data-en="IMPORT FILE">DOSYADAN AL</span><input id="importFile" type="file" accept=".json,application/json"></label></div>
+ <ul id="songList" class="songList"></ul>
+ <p id="libMessage" class="notice hidden" role="status"></p>
+ <p class="notice small" data-en="You enter the lyrics yourself; songs stay only in this browser. Lyrics are usually copyrighted, so do not publish or share lyrics you do not have the right to share.">Sözleri sen girersin; şarkılar yalnızca bu tarayıcıda saklanır. Şarkı sözleri çoğunlukla telifli olduğundan paylaşma hakkın olmayan sözleri yayınlama veya dışa aktarıp başkalarına verme.</p>
+</section>
+
+<!-- 2. Şarkı ekle / düzenle -->
+<section id="newSong" class="panel hidden">
+ <h2 id="formTitle" class="subhead" data-en="Add a song">Şarkı ekle</h2>
+ <div class="formGrid">
+  <label class="field wide" for="songTitle"><span data-en="SONG TITLE">ŞARKI ADI</span><input id="songTitle" maxlength="60" autocomplete="off" placeholder="Örn. Gece yarısı" data-en-placeholder="e.g. Midnight"></label>
+  <label class="field wide" for="songUrl"><span data-en="YOUTUBE LINK">YOUTUBE BAĞLANTISI</span><input id="songUrl" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></label>
+  <label class="field" for="songLang"><span data-en="LYRICS LANGUAGE">SÖZLERİN DİLİ</span><select id="songLang"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+  <label class="field" for="songMax"><span data-en="MAX CHARACTERS / LINE">SATIR BAŞINA EN FAZLA KARAKTER</span><select id="songMax"><option value="30">30</option><option value="40" selected>40</option><option value="60">60</option><option value="0" data-en="No limit">Sınırsız</option></select></label>
+  <label class="field wide" for="songLyrics"><span data-en="LYRICS (ONE LINE PER ROW)">SÖZLER (HER SATIR AYRI SATIRDA)</span><textarea id="songLyrics" rows="9" spellcheck="false" placeholder="Sözleri buraya yapıştır…" data-en-placeholder="Paste the lyrics here…"></textarea></label>
+ </div>
+ <p class="notice small" data-en="Capital letters, punctuation and notes in [brackets] are removed, so you only type letters, numbers and spaces. Long lines are split into shorter parts. Timestamped (LRC) lyrics work too.">Büyük harfler, noktalama işaretleri ve [köşeli parantez] içindeki notlar kaldırılır; sadece harf, rakam ve boşluk yazarsın. Uzun satırlar kısa parçalara bölünür. Zaman damgalı (LRC) sözler de olur.</p>
+ <div class="roomButtons"><button id="saveSongPlay" class="primary" type="button"><span data-en="SAVE AND PLAY">KAYDET VE OYNA</span> <span aria-hidden="true">↗</span></button><button id="saveSong" type="button" data-en="SAVE">KAYDET</button><button id="cancelNew" type="button" data-en="BACK">GERİ</button></div>
+ <p id="newError" class="notice error hidden" role="alert"></p>
+</section>
+
+<!-- 3. Oyun: klip + yazma tek ekranda -->
+<section id="play" class="hidden">
+ <div class="playBar">
+  <span id="pProgress">1 / 1</span>
+  <div class="lineTimer"><span id="pBar"></span></div>
+  <label class="check mini" for="pFold"><input id="pFold" type="checkbox"><span data-en="Ignore Turkish letters (ç=c…)">Türkçe harfleri yok say (ç=c…)</span></label>
+ </div>
+ <div id="pLyrics" class="lyricsBox" aria-label="Sözler"></div>
+ <input id="pInput" class="battleInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Satırı yaz — Enter ile atla…" data-en-placeholder="Type the line — Enter to skip…" aria-label="Sözleri yaz">
+ <p id="pHint" class="notice small" data-en="ENTER skips the line · ESC pauses or resumes the music.">ENTER satırı atlar · ESC müziği duraklatır veya devam ettirir.</p>
+ <div id="pDone" class="doneBar hidden"><span data-en="All lines done! Enjoy the rest of the song.">Hepsi bitti! Şarkının geri kalanının keyfini çıkar.</span><button id="pSummary" class="primary" type="button"><span data-en="SEE SUMMARY">ÖZETİ GÖR</span> <span aria-hidden="true">↗</span></button></div>
+</section>
+
+<!-- 4. Bitti -->
+<section id="summary" class="panel hidden" aria-live="polite">
+ <div class="eyebrow" data-en="SONG COMPLETE">ŞARKI BİTTİ</div>
+ <h1 id="sumTitle"></h1>
+ <p id="sumText" class="lead"></p>
+ <div id="sumStats" class="statGrid"></div>
+ <div class="roomButtons"><button id="sumAgain" class="primary" type="button"><span data-en="TYPE AGAIN">TEKRAR YAZ</span> <span aria-hidden="true">↗</span></button><button id="sumLib" type="button" data-en="MY SONGS">ŞARKILARIM</button></div>
+</section>
+
+</main>
+</body></html>

@@ -34,6 +34,12 @@ Hedef avında isabetler, boşa tıklamalar, kaçırılan hedefler ve tepki süre
 
 Ayrı bir sunucu gerekmez: oyuncular tarayıcılar arasında WebRTC ile bağlanır, eşleştirme için herkese açık PeerJS hizmeti kullanılır. Oda sahibi sayfayı kapatırsa oda kapanır. Bazı kurumsal veya mobil ağlar doğrudan bağlantıyı engelleyebilir.
 
+## Şarkı Modu
+
+`song.html` sayfasında bir YouTube şarkısı ekleyip sözlerini kendi hızında yazarsın; yarış, süre ve puan yoktur. YouTube bağlantısını ve sözleri yapıştırırsın (zaman damgalı LRC sözler de olur, etiketler otomatik silinir). Klip çalarken satırlar sırayla gelir; bir satır doğru yazılınca sonraki otomatik açılır. Klip ve yazma alanı tek ekrana sığar. ESC müziği duraklatır; şarkı bitince yazma sürüyorsa baştan çalar.
+
+Şarkılar yalnızca tarayıcının localStorage alanında saklanır; JSON olarak dışa/içe aktarılabilir. Şarkı sözleri telifli olabileceğinden depoya hazır söz eklenmemiştir. Gömülü oynatmaya izin vermeyen videolar oynatılamaz.
+
 ## Kontroller
 
 - **Klavye:** Robotun üzerindeki kelimeyi yaz; hataları Backspace ile düzelt.
@@ -68,6 +74,7 @@ Bu GitHub Pages sürümünde Node.js kurulumu, paket yükleme veya derleme adım
 | `mouse-engine.js` | Mouse egzersizlerinin mantığı ve ölçümleri |
 | `mouse.js` | Mouse arayüzü ve kullanıcı etkileşimleri |
 | `battle.html`, `battle.js`, `battle.css` | Çok oyunculu Kelime Savaşı |
+| `song.html`, `song.js`, `song-engine.js`, `song.css` | Şarkı modu (arayüz ve ritim kuralları) |
 | `style.css`, `mouse.css` | Ortak tasarım ve mouse bölümünün stilleri |
 | `motion.js`, `motion.css` | Arayüz animasyonları ve sayfa geçişleri |
 
